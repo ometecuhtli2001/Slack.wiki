@@ -48,12 +48,9 @@ Results in a message that looks similar to this:
 This example sends an informational message (as opposed to an alert) and has some basic error handling in case there's a problem with posting the message to Slack.
 ```bash
 #!/bin/bash
-
-# Example for sending a Slack alert and basic error handling if there's a problem sending the alert.
-
 TSTAMP=`date +'%F %R:%S'`
 
-../shared/postToSlack.sh -t "Slack test" -b "$TSTAMP This is a test" -c alerts  -U `hostname` -u "https://hooks.slack.com/services/Txxxxxxxx/Bxxxxxxxx/Exxxxxxxxxxxxxxxxxxxxxxx"
+/path/to/postToSlack.sh -t "Slack test" -b "$TSTAMP This is a test" -c alerts  -U `hostname` -u "https://hooks.slack.com/services/Txxxxxxxx/Bxxxxxxxx/Exxxxxxxxxxxxxxxxxxxxxxx"
 ERRCODE=$?
 if [ $ERRCODE -ne 200 ]; then
 	echo -e "$TSTAMP\tCall to postToSlack resulted in an error: $ERRCODE"
